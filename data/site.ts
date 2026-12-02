@@ -260,6 +260,6 @@ export const faqGroups: { title: string; items: { q: string; a: string }[] }[] =
 ];
 
 export const contact = {
-  email: "hello@example.com",
+  email: "info@fullstackersmentorship.com",
   location: "Online, with meetups in Lagos",
 };

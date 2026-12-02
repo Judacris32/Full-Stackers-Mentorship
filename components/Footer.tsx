@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, ArrowUp, MapPin } from "lucide-react";
+import { ArrowRight, ArrowUp, ArrowUpRight, Mail, MapPin } from "lucide-react";
 import Link from "next/link";
 import { contact, nav, tracks } from "@/data/site";
 import { Logo } from "./Logo";
@@ -93,8 +93,26 @@ export function Footer() {
           </div>
 
           <div>
-            <ColumnTitle>Where we are</ColumnTitle>
+            <ColumnTitle>Talk to us</ColumnTitle>
             <ul className="mt-6 space-y-3">
+              <li>
+                <a
+                  href={`mailto:${contact.email}`}
+                  className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-3 transition-all duration-300 hover:border-ocean-tertiary/50 hover:bg-white/[0.08]"
+                >
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-ocean-tertiary/15 text-ocean-tertiary transition-colors duration-300 group-hover:bg-ocean-tertiary group-hover:text-ocean-deep">
+                    <Mail size={17} />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-[11px] uppercase tracking-wider text-ocean-mist/50">Email</span>
+                    <span className="block truncate text-sm font-medium text-white">{contact.email}</span>
+                  </span>
+                  <ArrowUpRight
+                    size={16}
+                    className="ml-auto shrink-0 text-ocean-mist/40 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ocean-tertiary"
+                  />
+                </a>
+              </li>
               <li className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-3">
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-ocean-tertiary/15 text-ocean-tertiary">
                   <MapPin size={17} />
