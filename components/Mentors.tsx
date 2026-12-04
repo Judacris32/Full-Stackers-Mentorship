@@ -4,11 +4,18 @@ import { mentors } from "@/data/mentors";
 import { MentorCard } from "./MentorCard";
 import { Reveal, SectionHeading } from "./Reveal";
 
+/**
+ * Three across on desktop, two on tablet, one on phones.
+ * Built with flex-wrap so an uneven last row sits centred instead of
+ * leaving a lone card stuck on the left, whatever the mentor count.
+ */
 export function MentorGrid() {
   return (
-    <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="mx-auto flex max-w-5xl flex-wrap justify-center gap-x-6 gap-y-8">
       {mentors.map((m, i) => (
-        <MentorCard key={m.id} mentor={m} index={i} />
+        <div key={m.id} className="w-full max-w-[360px] sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]">
+          <MentorCard mentor={m} index={i} />
+        </div>
       ))}
     </div>
   );

@@ -19,7 +19,7 @@ export type Mentor = {
 
 export const mentors: Mentor[] = [
   { id: 1, name: "Adebowale Samuel Lipede", role: "Founder & Technical Architect, ART Services LTD", focus: "Full-Stack Architecture & Developer Experience", image: "/mentors/mentor-1.webp" },
-  { id: 2, name: "Prosper Otemuyiwa", role: "Co-Founder, Eden Life & Lead DevRel (ex-Auth0)", focus: "API Architecture & Engineering Performance", image: "/mentors/mentor-2.webp" },
+  { id: 2, name: "Oyewale Abdullah Muftau", role: "Data Analyst", focus: "Analysis, Statistics, and Modeling & Data Visualization", image: "/mentors/mentor-2.webp" },
   { id: 3, name: "Farida Bedwei", role: "Tech Entrepreneur & Software Engineer", focus: "Cloud Platforms, Micro-Fintech Systems & Inclusive Architecture", image: "/mentors/mentor-3.webp" },
   { id: 4, name: "Mahmoud Tokura", role: "Full-stack Engineer", focus: "Core Backend Systems & Scalable Architecture", image: "/mentors/mentor-4.webp" },
   { id: 5, name: "Ada Nduka Oyom", role: "Founder, She Code Africa", focus: "Backend Engineering & Open Source", image: "/mentors/mentor-5.webp" },

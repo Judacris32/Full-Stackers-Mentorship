@@ -135,8 +135,12 @@ export function Footer() {
         </p>
 
         {/* Bottom bar */}
-        <div className="relative flex flex-col items-center justify-between gap-4 border-t border-white/10 py-7 text-sm text-ocean-mist/55 sm:flex-row">
+        <div className="relative flex flex-col items-center justify-between gap-4 border-t border-white/10 py-7 text-center text-sm text-ocean-mist/55 lg:flex-row lg:text-left">
           <p>© {new Date().getFullYear()} Full Stackers Mentorship Program. All rights reserved.</p>
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+            <FooterLink href="/privacy">Privacy policy</FooterLink>
+            <FooterLink href="/code-of-conduct">Code of conduct</FooterLink>
+          </div>
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}

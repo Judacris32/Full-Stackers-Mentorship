@@ -1,12 +1,31 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2, Loader2, Mail } from "lucide-react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
-import { tracks } from "@/data/site";
+import { contact, tracks } from "@/data/site";
+import { endpoints, formToText, openMailto, postForm } from "@/lib/forms";
 
 type Role = "mentee" | "mentor";
+type Status = "idle" | "sending" | "sent" | "mailto" | "error";
+
+/** Labels used when an application is sent as an email instead of through the form service. */
+const mailLabels: Record<string, string> = {
+  applyingAs: "Applying as",
+  name: "Full name",
+  email: "Email",
+  phone: "Phone / WhatsApp",
+  track: "Career path",
+  level: "Where they are now",
+  hours: "Hours per week",
+  goal: "Goal for the 12 weeks",
+  role: "Current role and company",
+  years: "Years in tech",
+  why: "Why they want to mentor",
+  link: "Portfolio, GitHub or LinkedIn",
+};
 
 const levels = ["Complete beginner", "I know the basics", "I've built a few projects", "I already work in tech"];
 const hours = ["3–5 hours", "6–10 hours", "10+ hours"];
@@ -15,32 +34,73 @@ const field =
   "w-full rounded-2xl border border-ink/10 bg-surface px-4 py-3.5 text-[0.95rem] text-ink placeholder:text-muted/60 outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/10";
 
 /**
- * Frontend-only for now: the form validates and shows a success state,
- * but doesn't send anything. Hook `onSubmit` up to Supabase/Formspree later.
+ * Sends applications through lib/forms.ts: to the form service when
+ * NEXT_PUBLIC_APPLY_ENDPOINT (or the contact endpoint) is set, otherwise
+ * through the applicant's email app to contact.email.
  */
 export function ApplyForm() {
   const params = useSearchParams();
   const [role, setRole] = useState<Role>(params.get("role") === "mentor" ? "mentor" : "mentee");
   const [track, setTrack] = useState(params.get("track") ?? "");
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<Status>("idle");
 
-  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    // TODO: send `new FormData(e.currentTarget)` to your backend
-    setSent(true);
-    document.getElementById("apply-form")?.scrollIntoView({ behavior: "smooth", block: "center" });
+  function scrollToForm() {
+    requestAnimationFrame(() => document.getElementById("apply-form")?.scrollIntoView({ behavior: "smooth", block: "center" }));
   }
 
-  if (sent) {
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    const name = String(data.get("name") ?? "").trim();
+    const trackTitle = tracks.find((t) => t.key === data.get("track"))?.title ?? String(data.get("track") ?? "");
+    const subject = `New ${role} application: ${name}`;
+
+    data.set("applyingAs", role === "mentor" ? "Mentor" : "Mentee");
+    data.set("track", trackTitle);
+    data.set("_subject", subject);
+
+    if (!endpoints.apply) {
+      openMailto(subject, formToText(data, mailLabels));
+      setStatus("mailto");
+      scrollToForm();
+      return;
+    }
+
+    setStatus("sending");
+    const ok = await postForm(endpoints.apply, data);
+    setStatus(ok ? "sent" : "error");
+    if (ok) scrollToForm();
+  }
+
+  if (status === "sent" || status === "mailto") {
+    const sent = status === "sent";
     return (
       <motion.div id="apply-form" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="card p-10 text-center">
-        <CheckCircle2 size={48} className="mx-auto text-emerald-500" />
+        {sent ? <CheckCircle2 size={48} className="mx-auto text-emerald-500" /> : <Mail size={46} className="mx-auto text-brand" />}
         <h2 className="mt-5 text-3xl font-semibold">
-          Got it. <em>Thank you.</em>
+          {sent ? (
+            <>Got it. <em>Thank you.</em></>
+          ) : (
+            <>Almost there. <em>Hit send.</em></>
+          )}
         </h2>
         <p className="mx-auto mt-3 max-w-md text-muted">
-          We read every application ourselves. Expect an email from us within a week. While you wait, keep building.
+          {sent
+            ? "We read every application ourselves. Expect an email from us within a week. While you wait, keep building."
+            : "Your email app should have opened with your application already written. Send it and we'll take it from there. If nothing opened, email us at:"}
         </p>
+        {!sent && (
+          <>
+            <a href={`mailto:${contact.email}`} className="mt-4 inline-block break-all font-semibold text-brand hover:underline">
+              {contact.email}
+            </a>
+            <div>
+              <button type="button" onClick={() => setStatus("idle")} className="mt-8 text-sm font-semibold text-muted underline-offset-4 hover:text-brand hover:underline">
+                Back to the form
+              </button>
+            </div>
+          </>
+        )}
       </motion.div>
     );
   }
@@ -133,10 +193,41 @@ export function ApplyForm() {
         </label>
       </div>
 
+      <AnimatePresence>
+        {status === "error" && (
+          <motion.p
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            className="mt-6 rounded-2xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-600 dark:text-red-400"
+            role="alert"
+          >
+            Your application didn&apos;t go through, and that&apos;s on us. Please try again, or email us at{" "}
+            <a href={`mailto:${contact.email}`} className="font-semibold underline">
+              {contact.email}
+            </a>
+            .
+          </motion.p>
+        )}
+      </AnimatePresence>
+
       <div className="mt-8 flex flex-col-reverse items-start justify-between gap-4 sm:flex-row sm:items-center">
-        <p className="text-xs text-muted">We&apos;ll only use your details to review your application.</p>
-        <button type="submit" className="btn-primary px-7 py-3.5">
-          Send application <ArrowRight size={16} />
+        <p className="text-xs text-muted">
+          We&apos;ll only use your details to review your application.{" "}
+          <Link href="/privacy" className="underline underline-offset-2 hover:text-brand">
+            Privacy policy
+          </Link>
+        </p>
+        <button type="submit" disabled={status === "sending"} className="btn-primary px-7 py-3.5 disabled:cursor-wait disabled:opacity-70">
+          {status === "sending" ? (
+            <>
+              Sending <Loader2 size={16} className="animate-spin" />
+            </>
+          ) : (
+            <>
+              Send application <ArrowRight size={16} />
+            </>
+          )}
         </button>
       </div>
     </form>

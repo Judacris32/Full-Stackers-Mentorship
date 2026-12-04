@@ -7,6 +7,7 @@ export const nav = [
   { label: "Mentors", href: "/mentors" },
   { label: "How it works", href: "/how-it-works" },
   { label: "FAQ", href: "/faq" },
+  { label: "Contact", href: "/contact" },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -263,3 +264,28 @@ export const contact = {
   email: "info@fullstackersmentorship.com",
   location: "Online, with meetups in Lagos",
 };
+
+/* ------------------------------------------------------------------ */
+/* Contact page                                                        */
+/* ------------------------------------------------------------------ */
+export const contactTopics = [
+  { value: "mentee", label: "Joining as a mentee" },
+  { value: "mentor", label: "Mentoring with FMP" },
+  { value: "partner", label: "Partnering or sponsoring" },
+  { value: "other", label: "Something else" },
+] as const;
+
+/** Quick routes shown beside the form, so people don't write in for something a page already does. */
+export const contactRoutes = [
+  { title: "Ready to join?", body: "The application takes about five minutes.", label: "Apply as a mentee", href: "/apply" },
+  { title: "Want to mentor?", body: "Tell us about your work and we'll set up a short call.", label: "Become a mentor", href: "/apply?role=mentor" },
+  { title: "Got a quick question?", body: "Most of what people ask us is already answered here.", label: "Read the FAQ", href: "/faq" },
+];
+
+/** FAQ questions repeated on the contact page, picked by their exact wording in faqGroups. */
+export const contactQuickQuestions = [
+  "Do I need to know how to code before joining?",
+  "Is the program online or physical?",
+  "How much time will it take each week?",
+  "How do I become a mentor?",
+];

@@ -13,7 +13,7 @@ export const photos = {
   heroSession: { src: "/hero/hero-4.jpg", alt: "A mentor explaining a concept to two mentees around a laptop", credit: "FMP" },
 
   // "Why we started FMP" feature image — FMP's own (public/why)
-  whyTeam: { src: "/why/why-fmp.png", alt: "A mentor walking three mentees through something on a laptop", credit: "FMP" },
+  whyTeam: { src: "/why/why-fmp.jpg", alt: "A mentor walking three mentees through something on a laptop", credit: "FMP" },
 
   // Mentors page — FMP's own (public/mentors-page)
   mentorsHero: { src: "/mentors-page/hero.jpg", alt: "A mentor's desk at dusk with a mentor-session notebook, laptop and mentorship books", credit: "FMP" },
@@ -27,6 +27,14 @@ export const photos = {
 
   // Apply page header — FMP's own
   applyHero: { src: "/apply/hero.jpg", alt: "A young woman working through her application on a laptop at night", credit: "FMP" },
+
+  // Contact page header — borrows a hero slide until a contact-specific photo is added (public/contact/hero.jpg)
+  contactHero: { src: "/hero/hero-2.jpg", alt: "Three women talking through an idea together on a sofa", credit: "FMP" },
+
+  // Privacy + code of conduct headers — borrow existing FMP photos until their own are added
+  // (public/privacy/hero.jpg and public/code-of-conduct/hero.jpg)
+  privacyHero: { src: "/steps/apply.jpg", alt: "A laptop open on a form beside a checklist on a tidy desk", credit: "FMP" },
+  conductHero: { src: "/program/community.jpg", alt: "Four friends laughing and talking on campus steps with a laptop", credit: "FMP" },
 
   // Earlier Unsplash picks (no longer used in the hero)
   pairReview: { src: u("1637856794303-d864ce316444"), alt: "Two developers reviewing work together on a laptop", credit: "Francis Odeyemi" },
